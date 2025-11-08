@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Donation Help – BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/request.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <style>
+    .hidden { display:none; }
+    #request-message {
+      text-align:center;
+      margin-top:10px;
+      font-weight:500;
+      color:#333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect"/>
+      <div>
+        <strong>BloodConnect</strong><br>
+        <span class="tagline">Community Network</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html">Find Donors</a>
+      <a href="request-help.html" class="active">Request Help</a>
+      <a href="hospital-dashboard.html">For Hospitals</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-outline">Sign In</a>
+      <div class="dropdown">
+        <a href="#" class="btn-outline">Register ▾</a>
+        <div class="dropdown-content">
+          <a href="register-donor.html">Register as Donor</a>
+          <a href="register-hospital.html">Register as Hospital</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>Request Donation Help</h1>
+    <p>Submit a request to connect with compatible donors in your area</p>
+  </section>
+
+  <!-- Main Request Section -->
+  <section class="request-help-container">
+
+    <!-- Left Form Card -->
+    <div class="request-card">
+      <h2>Donation Request</h2>
+      <div class="alert-box">🚨 Fill carefully. Urgency and component selection help hospitals respond faster.</div>
+      <form id="helpForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reqName">Patient Name</label>
+            <input type="text" id="reqName" placeholder="Enter patient name" required />
+          </div>
+          <div class="form-group">
+            <label for="reqAge">Age</label>
+            <input type="number" id="reqAge" placeholder="Patient age" required />
+          </div>
+          <div class="form-group">
+            <label for="reqBlood">Blood Type Needed</label>
+            <select id="reqBlood" required>
+              <option value="">Select blood type</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reqUnits">Units Needed</label>
+            <input type="number" id="reqUnits" placeholder="Number of units" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reqComponent">Required Component</label>
+          <select id="reqComponent" required>
+            <option value="">Select component</option>
+            <option value="RBC">RBC</option>
+            <option value="Plasma">Plasma</option>
+            <option value="Platelets">Platelets</option>
+          </select>
+        </div>
+
+        <!-- 🩸 Plasma subtype dropdown (hidden by default) -->
+        <div class="form-group hidden" id="reqPlasmaWrapper">
+          <label for="reqPlasmaType">Plasma Type</label>
+          <select id="reqPlasmaType">
+            <option value="">Select Plasma Type</option>
+            <option>Frozen Plasma</option>
+            <option>Fresh Plasma</option>
+            <option>Thawed Plasma</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Urgency Level</label>
+          <div class="radio-group">
+            <label><input type="radio" name="urgency" value="Normal" checked /> Normal (within 24 hours)</label>
+            <label><input type="radio" name="urgency" value="Urgent" /> Urgent (within 6 hours)</label>
+            <label><input type="radio" name="urgency" value="Critical" /> Critical (immediate)</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reqCity">Location</label>
+          <input type="text" id="reqCity" placeholder="Enter city or hospital" required />
+        </div>
+
+        <button type="submit" class="btn-gradient full">Submit Request</button>
+      </form>
+
+      <!-- ✅ Feedback message area -->
+      <p id="request-message"></p>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="request-card">
+      <div class="how-it-works">
+        <h3>How It Works</h3>
+        <ol>
+          <li><span>1</span> <strong>Submit Request</strong><br><small>Fill out the form with patient and request details</small></li>
+          <li><span>2</span> <strong>Donor & Hospital Notification</strong><br><small>Compatible donors and hospitals in your area are notified</small></li>
+          <li><span>3</span> <strong>Direct Contact</strong><br><small>Donors or hospitals contact you directly to coordinate donation</small></li>
+        </ol>
+      </div>
+
+      <div class="hotline-card">
+        <strong>📞 Emergency Hotlines</strong>
+        <p>National Blood Service: <strong>1-800-GIVE-LIFE</strong></p>
+        <p>Emergency Services: <strong>911</strong></p>
+        <p>Organ Donation Hotline: <strong>1-800-DONATE-1</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Requests Section -->
+  <section class="request-help-container">
+    <div class="request-card" style="flex:1; width:100%;">
+      <h2>Active Requests</h2>
+      <ul id="requestList">
+        <p>No active requests yet.</p>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>

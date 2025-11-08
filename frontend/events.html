@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events & Donation Camps – BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+<script src="js/events.js" defer></script>
+<script src="js/chatbot.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect" />
+      <span>BloodConnect</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html">Find Donors</a>
+      <a href="request-help.html">Request Help</a>
+      <a href="hospital-dashboard.html">For Hospitals</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-outline">Sign In</a>
+      <div class="dropdown">
+        <a href="#" class="btn-outline">Register ▾</a>
+        <div class="dropdown-content">
+          <a href="register-donor.html">Register as Donor</a>
+          <a href="register-hospital.html">Register as Hospital</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+  </header>
+
+  <!-- Page Title -->
+  <section class="section-title">
+    <h1>Donation Camps & Events</h1>
+    <p>Join upcoming blood donation camps and awareness events in your city.</p>
+  </section>
+
+  <!-- Events Container -->
+  <section class="events-container" style="max-width:900px; margin:auto;">
+
+    <!-- Add Event Form (Hospitals Only) -->
+    <div class="card" id="addEventSection" style="display:none; margin-bottom:2rem;">
+      <h3>➕ Add New Event</h3>
+      <form id="eventForm">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="eventStart">Start Time</label>
+          <input type="time" id="eventStart" />
+        </div>
+
+        <div class="form-group">
+          <label for="eventEnd">End Time</label>
+          <input type="time" id="eventEnd" />
+        </div>
+
+        <div class="form-group">
+          <label for="eventLocation">Location</label>
+          <input type="text" id="eventLocation" required />
+        </div>
+
+        <div class="form-group">
+          <label for="eventOrganizer">Organizer</label>
+          <input type="text" id="eventOrganizer" required />
+        </div>
+
+        <button type="submit" class="btn-gradient full">Launch Event</button>
+      </form>
+    </div>
+
+    <!-- Events List -->
+    <div>
+      <h3>📅 Upcoming Events</h3>
+      <div id="upcomingEvents" class="events-list"></div>
+
+      <h3 style="margin-top:2rem;">🕑 Past Events</h3>
+      <div id="pastEvents" class="events-list"></div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("loggedInRole");
+      if (role === "hospital") {
+        document.getElementById("addEventSection").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>  

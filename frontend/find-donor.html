@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Donors – BloodConnect</title>
+  <!-- Leaflet CSS + JS (Free and Lightweight) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+<script src="js/donor.js" defer></script>
+<script src="js/chatbot.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect" />
+      <span>BloodConnect</span>
+    </div>
+   <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html"class="active">Find Donors</a>
+      <a href="request-help.html">Request Help</a>
+      <a href="hospital-dashboard.html">For Hospitals</a>
+      <a href="events.html">Events</a>
+
+      <a href="about.html">About</a>
+    </nav>
+   
+ <div class="nav-actions">
+  <a href="signin.html" class="btn-outline">Sign In</a>
+  <div class="dropdown">
+    <a href="#" class="btn-outline">Register ▾</a>
+    <div class="dropdown-content">
+      <a href="register-donor.html">Register as Donor</a>
+      <a href="register-hospital.html">Register as Hospital</a>
+    </div>
+  </div>
+</div>
+
+    <button class="menu-toggle">☰</button>
+
+  </header>
+
+  <!-- Page Title -->
+  <section class="section-title">
+    <h1>Find Nearby Donors</h1>
+    <p>Use our interactive map to locate compatible blood and organ donors in your area.</p>
+  </section>
+
+  <!-- Main Layout -->
+  <section class="find-donors-grid">
+    <!-- Filters -->
+    <aside class="filters card">
+      <h3>🔍 Find here</h3>
+      <label>Blood Type</label>
+      <select>
+        <option>All Types</option>
+        <option>A+</option>
+        <option>O+</option>
+        <option>B+</option>
+        <option>AB+</option>
+        <option>A-</option>
+        <option>O-</option>
+        <option>B-</option>
+        <option>AB-</option>
+      </select>
+
+      <label>Search Radius</label>
+      <select>
+        <option>5 km</option>
+        <option>10 km</option>
+        <option>20 km</option>
+      </select>
+
+      <label>Location</label>
+      <input type="text" placeholder="Enter your location" />
+
+      <button class="btn-outline">🔎Search</button>
+    </aside>
+    <div class="filters">
+  <!-- your existing dropdowns and search button -->
+</div>
+
+<!-- New map section -->
+<div id="map-box" style="margin: 20px 0;">
+  <h3>🗺 Nearby Donors Map</h3>
+  <div id="donorMap" style="height: 400px; width: 100%; border-radius: 10px;"></div>
+</div>
+
+<div class="donor-list"></div>
+<div class="filters">
+  <!-- existing filters like blood group and location -->
+  <label>
+    <input type="checkbox" id="nearbyToggle"> Show only donors within 10 km
+  </label>
+</div>
+
+
+
+    <!-- Map & Results -->
+    <div class="results">
+      <!-- Map Placeholder -->
+      <div class="map-placeholder card" id="map-box">
+        <p>🗺️ <strong>Find location here</strong></p>
+        <button id="enable-location" class="btn-outline">Enable Location </button>
+      </div>
+      <div class="map-legend">
+  <span>🟢 Donors</span>
+  <span>🔴 Hospitals</span>
+  <span>🔵 You</span>
+</div>
+
+    
+
+      <!-- Donor List -->
+      <h3>Nearby Donors</h3>
+      <div class="donor-list">
+        <!-- JS will populate donor cards here -->
+      </div>
+    </div>
+  </section>
+  <script src="js/find-donor.js" defer></script>
+</body>
+</html>

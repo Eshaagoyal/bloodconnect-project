@@ -1,0 +1,1061 @@
+{
+  "settings": {
+    "languages": [
+      "en"
+    ],
+    "forceNER": true,
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "en"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "en": {
+        "settings": {
+          "locale": "en",
+          "trainByDomain": false,
+          "tag": "domain-manager-en",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "hello": {
+            "intent": "greet",
+            "domain": "default"
+          },
+          "hi": {
+            "intent": "greet",
+            "domain": "default"
+          },
+          "hey,there": {
+            "intent": "greet",
+            "domain": "default"
+          },
+          "donor,find": {
+            "intent": "find_donor",
+            "domain": "default"
+          },
+          "donor,search": {
+            "intent": "find_donor",
+            "domain": "default"
+          },
+          "blood,can,donor,find,how,i": {
+            "intent": "find_donor",
+            "domain": "default"
+          },
+          "donor,me,near,show": {
+            "intent": "find_donor",
+            "domain": "default"
+          },
+          "blood,request": {
+            "intent": "request_help",
+            "domain": "default"
+          },
+          "blood,need,urgent": {
+            "intent": "request_help",
+            "domain": "default"
+          },
+          "help,how,request,to": {
+            "intent": "request_help",
+            "domain": "default"
+          },
+          "blood,can,i,request,where": {
+            "intent": "request_help",
+            "domain": "default"
+          },
+          "dashboard,hospit": {
+            "intent": "hospital_dashboard",
+            "domain": "default"
+          },
+          "dashboard,hospit,open": {
+            "intent": "hospital_dashboard",
+            "domain": "default"
+          },
+          "hospit,section": {
+            "intent": "hospital_dashboard",
+            "domain": "default"
+          },
+          "event,show": {
+            "intent": "events",
+            "domain": "default"
+          },
+          "blood,camp,donat": {
+            "intent": "events",
+            "domain": "default"
+          },
+          "camp,donat": {
+            "intent": "events",
+            "domain": "default"
+          },
+          "blood,camp,find": {
+            "intent": "events",
+            "domain": "default"
+          },
+          "about,bloodconnect": {
+            "intent": "about",
+            "domain": "default"
+          },
+          "bloodconnect,is,what": {
+            "intent": "about",
+            "domain": "default"
+          },
+          "about,bloodconnect,me,tell": {
+            "intent": "about",
+            "domain": "default"
+          },
+          "thank,you": {
+            "intent": "thanks",
+            "domain": "default"
+          },
+          "thank": {
+            "intent": "thanks",
+            "domain": "default"
+          },
+          "help": {
+            "intent": "help",
+            "domain": "default"
+          },
+          "can,do,what,you": {
+            "intent": "help",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "greet": "default",
+          "find_donor": "default",
+          "request_help": "default",
+          "hospital_dashboard": "default",
+          "events": "default",
+          "about": "default",
+          "thanks": "default",
+          "help": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "hello",
+            "intent": "greet"
+          },
+          {
+            "domain": "default",
+            "utterance": "hi",
+            "intent": "greet"
+          },
+          {
+            "domain": "default",
+            "utterance": "hey there",
+            "intent": "greet"
+          },
+          {
+            "domain": "default",
+            "utterance": "find donor",
+            "intent": "find_donor"
+          },
+          {
+            "domain": "default",
+            "utterance": "search donor",
+            "intent": "find_donor"
+          },
+          {
+            "domain": "default",
+            "utterance": "how can I find blood donor",
+            "intent": "find_donor"
+          },
+          {
+            "domain": "default",
+            "utterance": "show donors near me",
+            "intent": "find_donor"
+          },
+          {
+            "domain": "default",
+            "utterance": "request blood",
+            "intent": "request_help"
+          },
+          {
+            "domain": "default",
+            "utterance": "need blood urgently",
+            "intent": "request_help"
+          },
+          {
+            "domain": "default",
+            "utterance": "how to request help",
+            "intent": "request_help"
+          },
+          {
+            "domain": "default",
+            "utterance": "where can I request blood",
+            "intent": "request_help"
+          },
+          {
+            "domain": "default",
+            "utterance": "hospital dashboard",
+            "intent": "hospital_dashboard"
+          },
+          {
+            "domain": "default",
+            "utterance": "open hospital dashboard",
+            "intent": "hospital_dashboard"
+          },
+          {
+            "domain": "default",
+            "utterance": "hospital section",
+            "intent": "hospital_dashboard"
+          },
+          {
+            "domain": "default",
+            "utterance": "show events",
+            "intent": "events"
+          },
+          {
+            "domain": "default",
+            "utterance": "blood donation camp",
+            "intent": "events"
+          },
+          {
+            "domain": "default",
+            "utterance": "donation camp",
+            "intent": "events"
+          },
+          {
+            "domain": "default",
+            "utterance": "find blood camps",
+            "intent": "events"
+          },
+          {
+            "domain": "default",
+            "utterance": "about bloodconnect",
+            "intent": "about"
+          },
+          {
+            "domain": "default",
+            "utterance": "what is bloodconnect",
+            "intent": "about"
+          },
+          {
+            "domain": "default",
+            "utterance": "tell me about bloodconnect",
+            "intent": "about"
+          },
+          {
+            "domain": "default",
+            "utterance": "thank you",
+            "intent": "thanks"
+          },
+          {
+            "domain": "default",
+            "utterance": "thanks",
+            "intent": "thanks"
+          },
+          {
+            "domain": "default",
+            "utterance": "help",
+            "intent": "help"
+          },
+          {
+            "domain": "default",
+            "utterance": "what can you do",
+            "intent": "help"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "en",
+              "tag": "nlu-en",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "hello": 1,
+              "hi": 1,
+              "hey": 1,
+              "there": 1,
+              "find": 1,
+              "donor": 1,
+              "search": 1,
+              "how": 1,
+              "can": 1,
+              "i": 1,
+              "blood": 1,
+              "show": 1,
+              "near": 1,
+              "me": 1,
+              "request": 1,
+              "need": 1,
+              "urgent": 1,
+              "to": 1,
+              "help": 1,
+              "where": 1,
+              "hospit": 1,
+              "dashboard": 1,
+              "open": 1,
+              "section": 1,
+              "event": 1,
+              "donat": 1,
+              "camp": 1,
+              "about": 1,
+              "bloodconnect": 1,
+              "what": 1,
+              "is": 1,
+              "tell": 1,
+              "thank": 1,
+              "you": 1,
+              "do": 1
+            },
+            "intents": {
+              "greet": 1,
+              "find_donor": 1,
+              "request_help": 1,
+              "hospital_dashboard": 1,
+              "events": 1,
+              "about": 1,
+              "thanks": 1,
+              "help": 1
+            },
+            "intentFeatures": {
+              "greet": {
+                "hello": 1,
+                "hi": 1,
+                "hey": 1,
+                "there": 1
+              },
+              "find_donor": {
+                "find": 1,
+                "donor": 1,
+                "search": 1,
+                "how": 1,
+                "can": 1,
+                "i": 1,
+                "blood": 1,
+                "show": 1,
+                "near": 1,
+                "me": 1
+              },
+              "request_help": {
+                "request": 1,
+                "blood": 1,
+                "need": 1,
+                "urgent": 1,
+                "how": 1,
+                "to": 1,
+                "help": 1,
+                "where": 1,
+                "can": 1,
+                "i": 1
+              },
+              "hospital_dashboard": {
+                "hospit": 1,
+                "dashboard": 1,
+                "open": 1,
+                "section": 1
+              },
+              "events": {
+                "show": 1,
+                "event": 1,
+                "blood": 1,
+                "donat": 1,
+                "camp": 1,
+                "find": 1
+              },
+              "about": {
+                "about": 1,
+                "bloodconnect": 1,
+                "what": 1,
+                "is": 1,
+                "tell": 1,
+                "me": 1
+              },
+              "thanks": {
+                "thank": 1,
+                "you": 1
+              },
+              "help": {
+                "help": 1,
+                "what": 1,
+                "can": 1,
+                "you": 1,
+                "do": 1
+              }
+            },
+            "featuresToIntent": {
+              "hello": [
+                "greet"
+              ],
+              "hi": [
+                "greet"
+              ],
+              "hey": [
+                "greet"
+              ],
+              "there": [
+                "greet"
+              ],
+              "find": [
+                "find_donor",
+                "events"
+              ],
+              "donor": [
+                "find_donor"
+              ],
+              "search": [
+                "find_donor"
+              ],
+              "how": [
+                "find_donor",
+                "request_help"
+              ],
+              "can": [
+                "find_donor",
+                "request_help",
+                "help"
+              ],
+              "i": [
+                "find_donor",
+                "request_help"
+              ],
+              "blood": [
+                "find_donor",
+                "request_help",
+                "events"
+              ],
+              "show": [
+                "find_donor",
+                "events"
+              ],
+              "near": [
+                "find_donor"
+              ],
+              "me": [
+                "find_donor",
+                "about"
+              ],
+              "request": [
+                "request_help"
+              ],
+              "need": [
+                "request_help"
+              ],
+              "urgent": [
+                "request_help"
+              ],
+              "to": [
+                "request_help"
+              ],
+              "help": [
+                "request_help",
+                "help"
+              ],
+              "where": [
+                "request_help"
+              ],
+              "hospit": [
+                "hospital_dashboard"
+              ],
+              "dashboard": [
+                "hospital_dashboard"
+              ],
+              "open": [
+                "hospital_dashboard"
+              ],
+              "section": [
+                "hospital_dashboard"
+              ],
+              "event": [
+                "events"
+              ],
+              "donat": [
+                "events"
+              ],
+              "camp": [
+                "events"
+              ],
+              "about": [
+                "about"
+              ],
+              "bloodconnect": [
+                "about"
+              ],
+              "what": [
+                "about",
+                "help"
+              ],
+              "is": [
+                "about"
+              ],
+              "tell": [
+                "about"
+              ],
+              "thank": [
+                "thanks"
+              ],
+              "you": [
+                "thanks",
+                "help"
+              ],
+              "do": [
+                "help"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "en",
+                "tag": "nlu-en",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "hello",
+                "hi",
+                "hey",
+                "there",
+                "find",
+                "donor",
+                "search",
+                "how",
+                "can",
+                "i",
+                "blood",
+                "show",
+                "near",
+                "me",
+                "request",
+                "need",
+                "urgent",
+                "to",
+                "help",
+                "where",
+                "hospit",
+                "dashboard",
+                "open",
+                "section",
+                "event",
+                "donat",
+                "camp",
+                "about",
+                "bloodconnect",
+                "what",
+                "is",
+                "tell",
+                "thank",
+                "you",
+                "do"
+              ],
+              "intents": [
+                "greet",
+                "find_donor",
+                "request_help",
+                "hospital_dashboard",
+                "events",
+                "about",
+                "thanks",
+                "help"
+              ],
+              "perceptrons": [
+                [
+                  10.62712287902832,
+                  10.618589401245117,
+                  5.362829685211182,
+                  5.362829685211182,
+                  -1.1142715215682983,
+                  -2.4628639221191406,
+                  -1.0969310998916626,
+                  -0.5453887581825256,
+                  -0.7183478474617004,
+                  -0.20999349653720856,
+                  -2.111311435699463,
+                  -1.926243782043457,
+                  -0.2621362507343292,
+                  -0.5035166144371033,
+                  -1.4482380151748657,
+                  -0.7322229146957397,
+                  -0.7322229146957397,
+                  -0.4157335162162781,
+                  -3.4551804065704346,
+                  -0.08590057492256165,
+                  -2.3924052715301514,
+                  -1.2241016626358032,
+                  -0.3975902497768402,
+                  -1.1668267250061035,
+                  -1.632644534111023,
+                  -1.757952094078064,
+                  -1.800536036491394,
+                  -1.4851669073104858,
+                  -2.072866439819336,
+                  -1.063279151916504,
+                  -0.5847232937812805,
+                  -0.2080150693655014,
+                  -3.4776294231414795,
+                  -1.2930198907852173,
+                  -0.4755799472332001,
+                  3.552023137285723
+                ],
+                [
+                  -0.5502120852470398,
+                  -0.5490618944168091,
+                  -0.29031017422676086,
+                  -0.29031017422676086,
+                  3.405298948287964,
+                  10.268167495727539,
+                  3.4950742721557617,
+                  0.9537591934204102,
+                  0.3455871045589447,
+                  0.706317126750946,
+                  -1.9414258003234863,
+                  0.5345820784568787,
+                  1.740922451019287,
+                  1.1942267417907715,
+                  -1.4124659299850464,
+                  -0.3266017436981201,
+                  -0.3266017436981201,
+                  -0.36436495184898376,
+                  -0.624882161617279,
+                  -0.5725204348564148,
+                  -0.6757562160491943,
+                  -0.4176367521286011,
+                  -0.14761915802955627,
+                  -0.225996732711792,
+                  -1.2028568983078003,
+                  -0.3273632526397705,
+                  -1.9993913173675537,
+                  -0.6966421604156494,
+                  -0.8357357382774353,
+                  -0.48083072900772095,
+                  -0.1085689440369606,
+                  -0.5277460217475891,
+                  -0.5624102354049683,
+                  -0.5251647233963013,
+                  -0.34009259939193726,
+                  0.5504425740662717
+                ],
+                [
+                  -0.48257264494895935,
+                  -0.4714186489582062,
+                  -0.30810967087745667,
+                  -0.30810967087745667,
+                  -3.085345506668091,
+                  -2.2448437213897705,
+                  -0.08675874769687653,
+                  1.486960768699646,
+                  -0.8858951926231384,
+                  -0.5914925336837769,
+                  4.9893388748168945,
+                  -0.47146573662757874,
+                  -0.006634247489273548,
+                  -0.13085615634918213,
+                  9.081429481506348,
+                  4.541274547576904,
+                  4.541274547576904,
+                  3.57196307182312,
+                  -0.09989918768405914,
+                  1.4935095310211182,
+                  -0.8503425717353821,
+                  -0.5128120183944702,
+                  -0.19292432069778442,
+                  -0.28409111499786377,
+                  -0.4578057527542114,
+                  -2.1386163234710693,
+                  -3.1001241207122803,
+                  -0.38343289494514465,
+                  -0.5761327743530273,
+                  -0.4517707824707031,
+                  -0.14781738817691803,
+                  -0.11451298743486404,
+                  -0.647965669631958,
+                  -0.5134782791137695,
+                  -0.2546047270298004,
+                  0.20285881632900687
+                ],
+                [
+                  -0.8804102540016174,
+                  -0.8782106041908264,
+                  -0.4545965790748596,
+                  -0.4545965790748596,
+                  -0.40282300114631653,
+                  -0.640436589717865,
+                  -0.2932957410812378,
+                  -0.14845344424247742,
+                  -0.21454711258411407,
+                  -0.041143495589494705,
+                  -0.7286285161972046,
+                  -0.5711455345153809,
+                  -0.065529465675354,
+                  -0.22591012716293335,
+                  -0.31163883209228516,
+                  -0.13923028111457825,
+                  -0.13923028111457825,
+                  -0.12182033807039261,
+                  -0.8854410648345947,
+                  -0.01708778738975525,
+                  8.85888957977295,
+                  4.293824672698975,
+                  0.3875086307525635,
+                  4.5680317878723145,
+                  -0.4840766489505768,
+                  -0.5080223679542542,
+                  -0.6725025773048401,
+                  -0.46875837445259094,
+                  -0.7207704782485962,
+                  -0.40862008929252625,
+                  -0.20795123279094696,
+                  -0.12464869767427444,
+                  -0.8905065655708313,
+                  -0.5033241510391235,
+                  -0.15514987707138062,
+                  0.8903907245690839
+                ],
+                [
+                  -1.0892828702926636,
+                  -1.086992859840393,
+                  -0.5767279863357544,
+                  -0.5767279863357544,
+                  3.0364253520965576,
+                  -3.9595229625701904,
+                  -0.12836655974388123,
+                  -0.6631754636764526,
+                  -1.095574140548706,
+                  -0.9342070817947388,
+                  0.8206232190132141,
+                  5.836225509643555,
+                  -1.5247681140899658,
+                  -1.727754831314087,
+                  -2.2810401916503906,
+                  -1.2678240537643433,
+                  -1.2678240537643433,
+                  -0.014815759845077991,
+                  -1.0920982360839844,
+                  -0.22380676865577698,
+                  -0.7432236671447754,
+                  -0.39350125193595886,
+                  -0.13331030309200287,
+                  -0.34649065136909485,
+                  7.364148139953613,
+                  3.7738616466522217,
+                  9.093482971191406,
+                  -0.5767567753791809,
+                  -0.8886445164680481,
+                  -0.42690303921699524,
+                  -0.2641849219799042,
+                  -0.16110579669475555,
+                  -1.126935601234436,
+                  -0.5606367588043213,
+                  -0.10458221286535263,
+                  1.0909348407574848
+                ],
+                [
+                  -0.7476405501365662,
+                  -0.7456280589103699,
+                  -0.3779856264591217,
+                  -0.3779856264591217,
+                  -0.25059691071510315,
+                  -0.9098918437957764,
+                  -0.15902042388916016,
+                  -0.14143629372119904,
+                  -1.000540018081665,
+                  -0.0735831931233406,
+                  -0.5300350785255432,
+                  -0.6647652983665466,
+                  -0.47297272086143494,
+                  -0.1577417105436325,
+                  -0.30964580178260803,
+                  -0.15610617399215698,
+                  -0.15610617399215698,
+                  -0.08807666599750519,
+                  -0.7527843713760376,
+                  -0.021780744194984436,
+                  -0.5438829660415649,
+                  -0.319920152425766,
+                  -0.11744535714387894,
+                  -0.21184782683849335,
+                  -0.15051959455013275,
+                  -0.3645660877227783,
+                  -0.39096271991729736,
+                  5.138904094696045,
+                  8.247615814208984,
+                  2.187767744064331,
+                  3.108734369277954,
+                  0.3566400110721588,
+                  -0.7563237547874451,
+                  -1.2047573328018188,
+                  -0.9174809455871582,
+                  0.7586869220182707
+                ],
+                [
+                  -1.2341684103012085,
+                  -1.229648232460022,
+                  -0.6286205649375916,
+                  -0.6286205649375916,
+                  -0.38889962434768677,
+                  -0.876002848148346,
+                  -0.38119328022003174,
+                  -0.17517858743667603,
+                  -1.3885685205459595,
+                  -0.07082982361316681,
+                  -0.7701554894447327,
+                  -0.6930822730064392,
+                  -0.10777333378791809,
+                  -0.22894752025604248,
+                  -0.48653438687324524,
+                  -0.24733322858810425,
+                  -0.24733322858810425,
+                  -0.12063410133123398,
+                  -1.2446579933166504,
+                  -0.021493520587682724,
+                  -0.8498361110687256,
+                  -0.44117459654808044,
+                  -0.1545484960079193,
+                  -0.40574273467063904,
+                  -0.561941385269165,
+                  -0.6143765449523926,
+                  -0.6400840282440186,
+                  -0.5811957716941833,
+                  -0.6726962924003601,
+                  -1.3909214735031128,
+                  -0.07533308118581772,
+                  -0.09749317914247513,
+                  12.387893676757812,
+                  1.0546061992645264,
+                  -1.2992360591888428,
+                  1.2721047188252674
+                ],
+                [
+                  -1.506020188331604,
+                  -1.4977587461471558,
+                  -0.7809684872627258,
+                  -0.7809684872627258,
+                  -0.5074901580810547,
+                  -1.0805392265319824,
+                  -0.4793432950973511,
+                  -4.501585483551025,
+                  3.808847188949585,
+                  -0.8110918402671814,
+                  -1.1503199338912964,
+                  -0.814254879951477,
+                  -0.07621107995510101,
+                  -0.11297858506441116,
+                  -4.7176618576049805,
+                  -0.2100885659456253,
+                  -0.2100885659456253,
+                  -4.149869918823242,
+                  12.007206916809082,
+                  -0.45377829670906067,
+                  -1.0377790927886963,
+                  -0.522532045841217,
+                  -0.13198207318782806,
+                  -0.5135062336921692,
+                  -0.72676682472229,
+                  -0.769449770450592,
+                  -0.769449770450592,
+                  -0.1504855901002884,
+                  -2.170835494995117,
+                  2.6337804794311523,
+                  -2.0073392391204834,
+                  -0.024543244391679764,
+                  -3.109398365020752,
+                  1.592221736907959,
+                  4.642314434051514,
+                  1.5948773173387971
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "en",
+        "hello"
+      ],
+      [
+        "en",
+        "hi"
+      ],
+      [
+        "en",
+        "hey there"
+      ],
+      [
+        "en",
+        "find donor"
+      ],
+      [
+        "en",
+        "search donor"
+      ],
+      [
+        "en",
+        "how can I find blood donor"
+      ],
+      [
+        "en",
+        "show donors near me"
+      ],
+      [
+        "en",
+        "request blood"
+      ],
+      [
+        "en",
+        "need blood urgently"
+      ],
+      [
+        "en",
+        "how to request help"
+      ],
+      [
+        "en",
+        "where can I request blood"
+      ],
+      [
+        "en",
+        "hospital dashboard"
+      ],
+      [
+        "en",
+        "open hospital dashboard"
+      ],
+      [
+        "en",
+        "hospital section"
+      ],
+      [
+        "en",
+        "show events"
+      ],
+      [
+        "en",
+        "blood donation camp"
+      ],
+      [
+        "en",
+        "donation camp"
+      ],
+      [
+        "en",
+        "find blood camps"
+      ],
+      [
+        "en",
+        "about bloodconnect"
+      ],
+      [
+        "en",
+        "what is bloodconnect"
+      ],
+      [
+        "en",
+        "tell me about bloodconnect"
+      ],
+      [
+        "en",
+        "thank you"
+      ],
+      [
+        "en",
+        "thanks"
+      ],
+      [
+        "en",
+        "help"
+      ],
+      [
+        "en",
+        "what can you do"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {
+      "en": {
+        "greet": [
+          {
+            "answer": "👋 Hi there! How can I help you today?"
+          },
+          {
+            "answer": "Hello! How can I assist you with BloodConnect?"
+          }
+        ],
+        "find_donor": [
+          {
+            "answer": "🩸 You can find donors here: [Find Donors →](find-donor.html)"
+          }
+        ],
+        "request_help": [
+          {
+            "answer": "🚨 You can request blood here: [Request Help →](request-help.html)"
+          }
+        ],
+        "hospital_dashboard": [
+          {
+            "answer": "🏥 Access the Hospital Dashboard here: [Hospital Dashboard →](hospital-dashboard.html)"
+          }
+        ],
+        "events": [
+          {
+            "answer": "📅 View upcoming donation events: [Events →](events.html)"
+          }
+        ],
+        "about": [
+          {
+            "answer": "ℹ️ BloodConnect is a community network connecting donors, hospitals, and patients to make blood donation easier and faster."
+          }
+        ],
+        "thanks": [
+          {
+            "answer": "😊 You're welcome! Always here to help."
+          }
+        ],
+        "help": [
+          {
+            "answer": "💡 You can ask me things like:\n- Find donors nearby\n- Request blood help\n- Access hospital dashboard\n- View donation events"
+          }
+        ]
+      }
+    }
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {}
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Dashboard – BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    .kpis { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-bottom:1rem; }
+    .kpi { background:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(15,23,42,0.07); padding:1rem 1.25rem; }
+    .kpi h3 { margin:0 0 .35rem; font-size:.95rem; color:#64748b; font-weight:600; }
+    .kpi .num { font-size:1.5rem; font-weight:800; letter-spacing:.2px; }
+    .kpi .sub { font-size:.85rem; color:#94a3b8; }
+    .toolbar { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.75rem 0 1rem; }
+    .toolbar input, .toolbar select { padding:.55rem .7rem; border:1px solid #e2e8f0; border-radius:.6rem; }
+    .toolbar .btn { padding:.55rem .9rem; border-radius:.6rem; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }
+    .toolbar .btn:hover { background:#f8fafc; }
+    table th { user-select:none; cursor:pointer; }
+    .chart-card { background:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(15,23,42,0.07); padding:1rem 1.25rem; }
+    .muted { color:#64748b; font-size:.9rem; }
+    .table-wrapper { max-height: 400px; overflow-y: auto; margin-top: .5rem; }
+    .table-wrapper table { width: 100%; border-collapse: collapse; }
+    /* ✨ Improved Active Requests Table */
+#hospitalRequestsTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-size: 0.9rem;
+  background: transparent;
+}
+
+#hospitalRequestsTable thead {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+#hospitalRequestsTable th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#hospitalRequestsTable td {
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  vertical-align: middle;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  color: #1e293b;
+}
+
+#hospitalRequestsTable tbody {
+  display: block;
+  overflow-y: auto;
+  max-height: 280px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+#hospitalRequestsTable tbody::-webkit-scrollbar {
+  width: 6px;
+}
+#hospitalRequestsTable tbody::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+#hospitalRequestsTable thead,
+#hospitalRequestsTable tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+#hospitalRequestsTable th:nth-child(1) { width: 26%; }
+#hospitalRequestsTable th:nth-child(2) { width: 12%; text-align: center; }
+#hospitalRequestsTable th:nth-child(3) { width: 10%; text-align: center; }
+#hospitalRequestsTable th:nth-child(4) { width: 18%; text-align: center; }
+#hospitalRequestsTable th:nth-child(5) { width: 14%; text-align: center; }
+#hospitalRequestsTable th:nth-child(6) { width: 20%; text-align: center; }
+
+#hospitalRequestsTable td:nth-child(2),
+#hospitalRequestsTable td:nth-child(3),
+#hospitalRequestsTable td:nth-child(4),
+#hospitalRequestsTable td:nth-child(5),
+#hospitalRequestsTable td:nth-child(6) {
+  text-align: center;
+}
+
+#hospitalRequestsTable tbody tr {
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+#hospitalRequestsTable tbody tr:hover {
+  transform: scale(1.01);
+  background: #f8fafc;
+}
+
+#hospitalRequestsTable td small {
+  display: block;
+  color: #64748b;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+
+  </style>
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/hospital.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect"/>
+      <div>
+        <strong>BloodConnect</strong><br>
+        <span class="tagline">Community Network</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html">Find Donors</a>
+      <a href="request-help.html">Request Help</a>
+      <a href="hospital-dashboard.html" class="active">Hospital Dashboard</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+    <div class="dashboard-actions">
+      <a href="dispatch.html" class="btn-gradient">🚚 Record Dispatch</a>
+    </div>
+  </header>
+
+  <!-- Header -->
+  <section class="page-header">
+    <h1>Hospital Dashboard</h1>
+    <p>Manage blood stock and requests efficiently</p>
+  </section>
+
+  <!-- KPIs -->
+  <section class="request-help-container" style="max-width:980px; margin:auto;">
+    <div class="kpis">
+      <div class="kpi"><h3>Total Units</h3><div class="num" id="kpiTotalUnits">0</div><div class="sub">Across all components</div></div>
+      <div class="kpi"><h3>Expiring ≤ 2 days</h3><div class="num" id="kpiExpSoon">0</div><div class="sub">Smart expiry alert</div></div>
+      <div class="kpi"><h3>Active Requests</h3><div class="num" id="kpiRequests">0</div><div class="sub">From Request Help</div></div>
+    </div>
+  </section>
+
+  <!-- Main Section -->
+  <section class="request-help-container" style="display:flex; flex-wrap:wrap; gap:1rem; max-width:980px; margin:auto;">
+
+    <!-- Left Column: Add Stock -->
+    <div class="request-card" style="flex:1 1 60%; min-width:520px;">
+      <h2>➕ Add Blood Stock</h2>
+      <form id="stockForm">
+        <div class="form-group">
+          <label for="hospital">Hospital Name</label>
+          <input type="text" id="hospital" placeholder="City Medical Center" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bloodType">Blood Group</label>
+          <select id="bloodType" required>
+            <option value="">Select Blood Group</option>
+            <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="component">Component</label>
+          <select id="component" required>
+            <option value="">Select Component</option>
+            <option>RBC</option>
+            <option>Plasma</option>
+            <option>Platelets</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="plasmaWrapper" style="display:none;">
+          <label for="plasmaType">Plasma Type</label>
+          <select id="plasmaType">
+            <option value="">Select Plasma Type</option>
+            <option>Frozen Plasma</option>
+            <option>Fresh Plasma</option>
+            <option>Thawed Plasma</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="units">Units Available</label>
+          <input type="number" id="units" placeholder="e.g., 10" min="1" required />
+        </div>
+
+        <button type="submit" class="btn-gradient full">Add to Inventory</button>
+      </form>
+
+      <!-- Stock Table -->
+      <h2 style="margin-top:1.5rem;">📋 Current Blood Stock</h2>
+      <div class="table-wrapper">
+        <table id="stockTable">
+          <thead>
+  <tr style="background-color:#f1f5f9;">
+    <th>Name</th>
+    <th>Blood</th>
+    <th>Units</th>
+    <th>Component</th>
+    <th>Urgency</th>
+    <th>Location</th>
+  </tr>
+</thead>
+
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Chart -->
+      <h2 style="margin-top:2rem;">📊 Blood Stock Overview</h2>
+      <div class="chart-card">
+        <canvas id="stockDonut" height="240"></canvas>
+        <div class="muted" style="margin-top:.5rem;">Updates live when you add/delete stock.</div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div style="flex:1 1 35%; min-width:320px; display:flex; flex-direction:column; gap:1rem;">
+      <div class="request-card">
+        <h2>📢 Active Requests</h2>
+        <div class="table-wrapper">
+          <table id="hospitalRequestsTable">
+            <thead>
+              <tr style="background-color:#f1f5f9;">
+                <th>Name</th>
+                <th>Blood</th>
+                <th>Units</th>
+                <th>Component</th>
+                <th>Urgency</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="request-card">
+        <h2>📅 Manage Events</h2>
+        <p>Create and track upcoming donation camps organized by your hospital.</p>
+        <a href="events.html" class="btn-outline">Go to Events</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "signin.html";
+    }
+  </script>
+</body>
+</html>

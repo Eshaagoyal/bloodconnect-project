@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donor Dashboard – BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</head>
+
+<body class="donor-dashboard">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect"/>
+      <div>
+        <strong>BloodConnect</strong><br>
+        <span class="tagline">Community Network</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html">Find Donors</a>
+      <a href="request-help.html">Request Help</a>
+      <a href="donor-dashboard.html" class="active">Donor Dashboard</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+    <button class="menu-toggle">☰</button>
+  </header>
+
+  <!-- Donor Dashboard -->
+  <section class="auth-container">
+    <div class="auth-card">
+      <h2>👤 Donor Dashboard</h2>
+      <p>Manage your profile, calculate BMI, and check donation eligibility.</p>
+
+      <p><strong>Name:</strong> <span id="donorName">Loading...</span></p>
+      <p><strong>Email:</strong> <span id="donorEmail">Loading...</span></p>
+      <p><strong>Phone:</strong> <span id="donorPhone">Loading...</span></p>
+      <p><strong>Blood Group:</strong> <span id="donorBlood">Loading...</span></p>
+      <p><strong>Location:</strong> <span id="donorLocation">Loading...</span></p>
+
+      <hr style="margin: 1rem 0;" />
+
+      <!-- BMI Calculator -->
+      <h3>⚖️ BMI Calculator</h3>
+      <div class="form-group">
+        <label>Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Enter your weight" min="1" />
+      </div>
+      <div class="form-group">
+        <label>Height (cm)</label>
+        <input type="number" id="height" placeholder="Enter your height" min="1" />
+      </div>
+      <button id="calculateBMI" class="btn-gradient full">Calculate BMI</button>
+      <p id="bmiResult" style="margin-top: 8px; font-weight:600;"></p>
+
+      <hr style="margin: 1rem 0;" />
+
+      <!-- Eligibility -->
+      <h3>🩸 Donation Eligibility</h3>
+      <p><strong>Last Donation Date:</strong> <span id="donorLast">Not yet donated</span></p>
+      <p><strong>Total Donations:</strong> <span id="donorCount">0</span></p>
+      <p id="eligibilityMsg" style="font-weight:600; margin-top:8px;"></p>
+
+      <button id="markDonation" class="btn-gradient full">Mark Donation Today</button>
+
+      <hr style="margin: 1.5rem 0;" />
+
+      <!-- Eligible Donors -->
+      <h3>🩸 Currently Eligible Donors</h3>
+      <ul id="eligibleDonorList" style="margin-top: 8px; line-height:1.6;"></ul>
+    </div>
+  </section>
+
+  <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const donor = JSON.parse(localStorage.getItem("loggedInDonor"));
+  const role = localStorage.getItem("loggedInRole");
+
+  if (!donor || role !== "donor") {
+    alert("⚠️ Unauthorized! Please log in as a donor.");
+    window.location.href = "signin.html";
+    return;
+  }
+
+  const API_BASE =
+    window.location.hostname.includes("127.0.0.1") ||
+    window.location.hostname.includes("localhost")
+      ? "http://localhost:5000/api"
+      : "/api";
+
+  const donorId = donor.id;
+  const donorCountEl = document.getElementById("donorCount");
+  const donorLastEl = document.getElementById("donorLast");
+  const eligibilityMsg = document.getElementById("eligibilityMsg");
+  const eligibleList = document.getElementById("eligibleDonorList");
+
+  async function fetchDonorData() {
+    try {
+      const res = await fetch(`${API_BASE}/donors/${donorId}`);
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.message || "Failed to load donor data");
+
+      document.getElementById("donorName").textContent = data.name || "N/A";
+      document.getElementById("donorEmail").textContent = data.email || "N/A";
+      document.getElementById("donorPhone").textContent = data.phone || "N/A";
+      document.getElementById("donorBlood").textContent = data.blood || "N/A";
+      document.getElementById("donorLocation").textContent = data.location || "N/A";
+
+      donorCountEl.textContent = data.totalDonations || 0;
+      donorLastEl.textContent = data.lastDonation
+        ? new Date(data.lastDonation).toDateString()
+        : "Not yet donated";
+
+      checkEligibility(data.lastDonation);
+      fetchEligibleDonors();
+    } catch (err) {
+      console.error("❌ Error loading donor:", err);
+    }
+  }
+
+  function checkEligibility(lastDonation) {
+    if (!lastDonation) {
+      eligibilityMsg.textContent = "✅ Eligible to donate now.";
+      eligibilityMsg.style.color = "#16a34a";
+      return;
+    }
+
+    const last = new Date(lastDonation);
+    const nextEligible = new Date(last);
+    nextEligible.setMonth(nextEligible.getMonth() + 3);
+
+    if (new Date() >= nextEligible) {
+      eligibilityMsg.textContent = "✅ Eligible to donate now.";
+      eligibilityMsg.style.color = "#16a34a";
+    } else {
+      const diffDays = Math.ceil((nextEligible - new Date()) / (1000 * 60 * 60 * 24));
+      eligibilityMsg.textContent = `⛔ Not eligible yet. You can donate again after ${diffDays} day(s).`;
+      eligibilityMsg.style.color = "#dc2626";
+    }
+  }
+
+  async function fetchEligibleDonors() {
+    try {
+      const res = await fetch(`${API_BASE}/donors?eligible=true`);
+      const donors = await res.json();
+      eligibleList.innerHTML = "";
+
+      if (donors.length === 0) {
+        eligibleList.innerHTML = "<li>No eligible donors currently.</li>";
+        return;
+      }
+
+      donors.forEach((d) => {
+        const li = document.createElement("li");
+        li.textContent = `${d.name} – ${d.blood} – ${d.location}`;
+        eligibleList.appendChild(li);
+      });
+    } catch (err) {
+      console.error("Error fetching donors:", err);
+      eligibleList.innerHTML = "<li>Error fetching eligible donors.</li>";
+    }
+  }
+
+  /******************** 🩸 Mark Donation ********************/
+  document.getElementById("markDonation").addEventListener("click", async () => {
+    try {
+      const res = await fetch(`${API_BASE}/donors/donate/${donorId}`, {
+        method: "POST",
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.message || "Donation update failed");
+      alert("✅ Donation recorded successfully!");
+
+      // Update local data
+      localStorage.setItem("loggedInDonor", JSON.stringify(data.donor));
+      fetchDonorData();
+    } catch (err) {
+      console.error("❌ Error updating donation:", err);
+      alert("❌ Failed to update donation. Please try again.");
+    }
+  });
+
+  /******************** ⚖️ BMI Calculator ********************/
+  document.getElementById("calculateBMI").addEventListener("click", () => {
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value);
+    const bmiOutput = document.getElementById("bmiResult");
+
+    if (!weight || !height) {
+      bmiOutput.textContent = "❗ Please enter both height and weight.";
+      bmiOutput.style.color = "red";
+      return;
+    }
+
+    const bmi = (weight / Math.pow(height / 100, 2)).toFixed(1);
+    let status = "";
+    if (bmi < 18.5) status = "Underweight (Not eligible)";
+    else if (bmi < 25) status = "Normal (Eligible)";
+    else if (bmi < 30) status = "Overweight (Eligible)";
+    else status = "Obese (Consult doctor before donating)";
+
+    bmiOutput.textContent = `Your BMI: ${bmi} (${status})`;
+    bmiOutput.style.color = "#1e293b";
+  });
+
+  fetchDonorData();
+});
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "signin.html";
+}
+</script>
+
+  <!-- ✅ Chatbot Widget -->
+<!-- <div id="chatbot-container" class="chatbot">
+  <button id="chatbot-toggle" class="chatbot-button">💬</button>
+  <div id="chatbot-box" class="chatbot-box hidden">
+    <div class="chatbot-header">BloodConnect Assistant</div>
+    <div id="chatbot-messages" class="chatbot-messages">
+      <div class="bot">👋 Hi! I’m your BloodConnect Assistant. Ask me things like “Am I eligible?” or “Where to donate?”.</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatbot-input" placeholder="Type your question..." />
+      <button id="chatbot-send">➤</button>
+    </div>
+  </div>
+</div> -->
+
+<script src="js/dashboard-chatbot.js"></script>
+
+</body>
+</html>

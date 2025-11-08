@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Record Dispatch – BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/dispatch.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <style>
+    .dispatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      max-width: 1000px;
+      margin: 2rem auto;
+    }
+    .dispatch-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      padding: 1.5rem;
+      flex: 1 1 45%;
+      min-width: 320px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    tbody tr:hover {
+      background: #f9fafb;
+      transition: 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://img.icons8.com/fluency/48/like.png" width="32" alt="BloodConnect"/>
+      <div>
+        <strong>BloodConnect</strong><br>
+        <span class="tagline">Community Network</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="find-donor.html">Find Donors</a>
+      <a href="request-help.html">Request Help</a>
+      <a href="hospital-dashboard.html">Hospital Dashboard</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+  </header>
+
+  <!-- Header -->
+  <section class="page-header">
+    <h1>🚚 Record Blood Dispatch</h1>
+    <p>Manage outgoing blood/organ dispatch records from your hospital</p>
+  </section>
+
+  <!-- Dispatch Section -->
+  <section class="dispatch-grid">
+    <!-- Form Card -->
+    <div class="dispatch-card">
+      <h2>➕ Add Dispatch Record</h2>
+      <form id="dispatchForm">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" id="patientName" placeholder="Enter patient name" required />
+        </div>
+
+        <div class="form-group">
+          <label>Hospital Name</label>
+          <input type="text" id="hospital" placeholder="Enter hospital name" required />
+        </div>
+
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select id="bloodType" required>
+            <option value="">Select Blood Group</option>
+            <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Component</label>
+          <select id="component" required>
+            <option value="">Select Component</option>
+            <option>RBC</option>
+            <option>Plasma</option>
+            <option>Platelets</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Units Dispatched</label>
+          <input type="number" id="units" placeholder="e.g., 5" min="1" required />
+        </div>
+
+        <div class="form-group">
+          <label>Dispatch Date</label>
+          <input type="date" id="dispatchDate" />
+        </div>
+
+        <button type="submit" class="btn-gradient full">Save Dispatch</button>
+      </form>
+    </div>
+
+    <!-- Table Card -->
+    <div class="dispatch-card">
+      <h2>📋 Dispatch History</h2>
+      <div style="overflow-y:auto; max-height:400px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Hospital</th>
+              <th>Blood</th>
+              <th>Component</th>
+              <th>Units</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="dispatchTableBody">
+            <tr><td colspan="6" style="text-align:center;">No dispatches yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function logout() {
+      localStorage.clear();
+      window.location.href = "signin.html";
+    }
+  </script>
+
+</body>
+</html>
